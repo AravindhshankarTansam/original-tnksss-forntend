@@ -1,9 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "export",     // for static hosting (Hostinger)
+  output: "export",     // static export for Hostinger
   images: {
-    unoptimized: true,  // disables domain restrictions & optimization
+    unoptimized: true,  // disable image optimization
   },
+  trailingSlash: true,  // ensures /about/ instead of /about
+  // assetPrefix: "/",  // ✅ default, safe for root hosting
 };
 
 module.exports = nextConfig;

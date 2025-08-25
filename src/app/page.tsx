@@ -23,14 +23,14 @@ export default function Home() {
       <ScrollUp />
       <Hero />
       <Video />
-      <Features />
+      {/* <Features />
       <Brands />
       <AboutSectionOne />
       <AboutSectionTwo />
       <Testimonials />
       <Pricing />
       <Blog />
-      <Contact />
+      <Contact /> */}
     </>
   );
 }

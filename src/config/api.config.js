@@ -1,5 +1,5 @@
 // src/config/api.config.js
-const BASE_URL ="http://127.0.0.1:8000";
+const BASE_URL ="https://tnksss.org";
 
 export const API = {
   SEND_OTP: `${BASE_URL}/api/send-otp`,
