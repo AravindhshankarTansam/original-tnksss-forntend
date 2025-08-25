@@ -1,7 +1,6 @@
 // src/apiconfig/apiService.js
 import {API} from "./api.config";
 
-
 // Step 1: send OTP
 export const sendOtp = async (data) => {
   const res = await fetch(API.SEND_OTP, {
@@ -53,3 +52,58 @@ export const getSlider = async () => {
   console.log("📌 Slider API response:", json);
   return json;
 };
+
+export const getFooter = async () => {
+  const res = await fetch(API.FOOTER);
+  if (!res.ok) throw new Error("Failed to fetch footer");
+  const json = await res.json();
+  console.log("📌 Footer API response:", json);
+  return json;
+};
+
+export const getHeroText = async () => {
+  const res = await fetch(API.HERO_TEXT);
+  if (!res.ok) throw new Error("Failed to fetch hero text");
+  const json = await res.json();
+  console.log("📌 HeroText API response:", json);
+  return json;
+};
+
+export const getAboutUs = async () => {
+  const res = await fetch(API.ABOUT_US);
+  if (!res.ok) throw new Error("Failed to fetch About Us data");
+
+  const json = await res.json();
+  console.log("📌 About Us API response:", json);
+
+  // Extract the data array
+  return Array.isArray(json.data) ? json.data : [];
+};
+
+
+export const getGallery = async () => {
+  const res = await fetch(API.GALLERY);
+  if (!res.ok) throw new Error("Failed to fetch gallery data");
+
+  const json = await res.json();
+  console.log("📌 Gallery API response:", json);
+
+  return Array.isArray(json.data) ? json.data : [];
+};
+
+export async function sendMail(payload) {
+  try {
+    const res = await fetch(API.SEND_MAIL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    return await res.json();
+  } catch (error) {
+    console.error("Send Mail API Error:", error);
+    return { success: false, message: "Something went wrong" };
+  }
+}
+

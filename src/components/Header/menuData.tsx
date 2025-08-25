@@ -16,7 +16,7 @@ const menuData: Menu[] = [
   {
     id: 33,
     title: "Gallery",
-    path: "/gallery",
+    path: "/blog",
     newTab: false,
   },
   {

@@ -13,7 +13,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "TNKSSS | Home",
-  description: "This is Home for Startup Nextjs Template",
+  description: "This is Home for TNKSSS",
   // other metadata
 };
 
@@ -21,8 +21,9 @@ export default function Home() {
   return (
     <>
       <ScrollUp />
-      <Hero />
       <Video />
+      <Hero />
+      <Pricing />
       {/* <Features />
       <Brands />
       <AboutSectionOne />

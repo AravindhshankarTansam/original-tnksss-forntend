@@ -1,71 +1,72 @@
-import Image from "next/image";
-import SectionTitle from "../Common/SectionTitle";
+"use client";
 
-const checkIcon = (
-  <svg width="16" height="13" viewBox="0 0 16 13" className="fill-current">
-    <path d="M5.8535 12.6631C5.65824 12.8584 5.34166 12.8584 5.1464 12.6631L0.678505 8.1952C0.483242 7.99994 0.483242 7.68336 0.678505 7.4881L2.32921 5.83739C2.52467 5.64193 2.84166 5.64216 3.03684 5.83791L5.14622 7.95354C5.34147 8.14936 5.65859 8.14952 5.85403 7.95388L13.3797 0.420561C13.575 0.22513 13.8917 0.225051 14.087 0.420383L15.7381 2.07143C15.9333 2.26669 15.9333 2.58327 15.7381 2.77854L5.8535 12.6631Z" />
-  </svg>
-);
+import { useEffect, useState } from "react";
+import { getAboutUs } from "@/config/apiService";
+
+type AboutItem = {
+  id: number;
+  title_en: string;
+  title_ta: string;
+  description_en: string;
+  description_ta: string;
+  is_public: number;
+};
 
 const AboutSectionOne = () => {
-  const List = ({ text }) => (
-    <p className="text-body-color mb-5 flex items-center text-lg font-medium">
-      <span className="bg-primary/10 text-primary mr-4 flex h-[30px] w-[30px] items-center justify-center rounded-md">
-        {checkIcon}
-      </span>
-      {text}
-    </p>
-  );
+  const [aboutItems, setAboutItems] = useState<AboutItem[]>([]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const data = await getAboutUs();
+        setAboutItems(data);
+      } catch (error) {
+        console.error("Failed to fetch About Us:", error);
+        setAboutItems([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
+
+  if (loading) return <p className="text-center py-10">Loading About Us...</p>;
+  if (!aboutItems.length) return <p className="text-center py-10">No About Us data found</p>;
 
   return (
     <section id="about" className="pt-16 md:pt-20 lg:pt-28">
-      <div className="container">
-        <div className="border-b border-body-color/[.15] pb-16 dark:border-white/[.15] md:pb-20 lg:pb-28">
-          <div className="-mx-4 flex flex-wrap items-center">
-            <div className="w-full px-4 lg:w-1/2">
-              <SectionTitle
-                title="Crafted for Startup, SaaS and Business Sites."
-                paragraph="The main ‘thrust’ is to focus on educating attendees on how to best protect highly vulnerable business applications with interactive panel discussions and roundtables."
-                mb="44px"
-              />
+      <div className="container mx-auto flex flex-wrap lg:flex-nowrap gap-6">
 
-              <div
-                className="mb-12 max-w-[570px] lg:mb-0"
-                data-wow-delay=".15s"
-              >
-                <div className="mx-[-12px] flex flex-wrap">
-                  <div className="w-full px-3 sm:w-1/2 lg:w-full xl:w-1/2">
-                    <List text="Premium quality" />
-                    <List text="Tailwind CSS" />
-                    <List text="Use for lifetime" />
-                  </div>
+        {/* Left Side - Titles */}
+        <div className="w-full lg:w-1/3 flex flex-col gap-4">
+          {aboutItems.map((item, index) => (
+            <button
+              key={item.id}
+              onClick={() => setActiveIndex(index)}
+              className={`
+                px-4 py-3 rounded transition-colors text-left
+                ${item.is_public
+                  ? activeIndex === index
+                    ? "bg-primary text-white"
+                    : "bg-gray-100 hover:bg-gray-200"
+                  : "bg-gray-300 text-gray-500 cursor-not-allowed"}
+              `}
+              disabled={!item.is_public}
+            >
+              {item.title_en}
+            </button>
+          ))}
+        </div>
 
-                  <div className="w-full px-3 sm:w-1/2 lg:w-full xl:w-1/2">
-                    <List text="Next.js" />
-                    <List text="Rich documentation" />
-                    <List text="Developer friendly" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="w-full px-4 lg:w-1/2">
-              <div className="relative mx-auto aspect-25/24 max-w-[500px] lg:mr-0">
-                <Image
-                  src="/images/about/about-image.svg"
-                  alt="about-image"
-                  fill
-                  className="mx-auto max-w-full drop-shadow-three dark:hidden dark:drop-shadow-none lg:mr-0"
-                />
-                <Image
-                  src="/images/about/about-image-dark.svg"
-                  alt="about-image"
-                  fill
-                  className="mx-auto hidden max-w-full drop-shadow-three dark:block dark:drop-shadow-none lg:mr-0"
-                />
-              </div>
-            </div>
-          </div>
+        {/* Right Side - Description */}
+        <div className="w-full lg:w-2/3 bg-white p-6 rounded shadow">
+          {aboutItems[activeIndex] && (
+            <div
+              dangerouslySetInnerHTML={{ __html: aboutItems[activeIndex].description_en }}
+            />
+          )}
         </div>
       </div>
     </section>
